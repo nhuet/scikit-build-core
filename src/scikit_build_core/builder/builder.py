@@ -280,7 +280,7 @@ class Builder:
         if cache_entries:
             cache_config.update(cache_entries)
 
-        self.config.init_cache(cache_config)
+        # self.config.init_cache(cache_config)
 
         if sys.platform.startswith("darwin"):
             # Cross-compile support for macOS - respect ARCHFLAGS if set

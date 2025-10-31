@@ -244,38 +244,38 @@ class Builder:
 
         # Classic Find Python
         cache_config["PYTHON_EXECUTABLE"] = Path(sys.executable)
-        cache_config["PYTHON_INCLUDE_DIR"] = python_include_dir
-        if python_library:
-            cache_config["PYTHON_LIBRARY"] = python_library
-
-        # Modern Find Python
-        for prefix in ("Python", "Python3"):
-            cache_config[f"{prefix}_EXECUTABLE"] = Path(sys.executable)
-            cache_config[f"{prefix}_ROOT_DIR"] = Path(sys.prefix)
-            cache_config[f"{prefix}_INCLUDE_DIR"] = python_include_dir
-            cache_config[f"{prefix}_FIND_REGISTRY"] = "NEVER"
-            # FindPython may break if this is set - only useful on Windows
-            if python_library and sysconfig.get_platform().startswith("win"):
-                cache_config[f"{prefix}_LIBRARY"] = python_library
-            if python_sabi_library and sysconfig.get_platform().startswith("win"):
-                cache_config[f"{prefix}_SABI_LIBRARY"] = python_sabi_library
-            if numpy_include_dir:
-                cache_config[f"{prefix}_NumPy_INCLUDE_DIR"] = numpy_include_dir
-
-        cache_config["SKBUILD_SOABI"] = get_soabi(self.config.env, abi3=limited_api)
-
-        # Allow CMakeLists to detect this is supposed to be a limited ABI build
-        cache_config["SKBUILD_SABI_COMPONENT"] = (
-            "Development.SABIModule" if limited_api else ""
-        )
-
-        # Allow users to detect the version requested in settings
-        py_api = self.settings.wheel.py_api
-        cache_config["SKBUILD_SABI_VERSION"] = (
-            f"{py_api[2]}.{py_api[3:]}"
-            if limited_api and py_api.startswith("cp")
-            else ""
-        )
+        # cache_config["PYTHON_INCLUDE_DIR"] = python_include_dir
+        # if python_library:
+        #     cache_config["PYTHON_LIBRARY"] = python_library
+        #
+        # # Modern Find Python
+        # for prefix in ("Python", "Python3"):
+        #     cache_config[f"{prefix}_EXECUTABLE"] = Path(sys.executable)
+        #     cache_config[f"{prefix}_ROOT_DIR"] = Path(sys.prefix)
+        #     cache_config[f"{prefix}_INCLUDE_DIR"] = python_include_dir
+        #     cache_config[f"{prefix}_FIND_REGISTRY"] = "NEVER"
+        #     # FindPython may break if this is set - only useful on Windows
+        #     if python_library and sysconfig.get_platform().startswith("win"):
+        #         cache_config[f"{prefix}_LIBRARY"] = python_library
+        #     if python_sabi_library and sysconfig.get_platform().startswith("win"):
+        #         cache_config[f"{prefix}_SABI_LIBRARY"] = python_sabi_library
+        #     if numpy_include_dir:
+        #         cache_config[f"{prefix}_NumPy_INCLUDE_DIR"] = numpy_include_dir
+        #
+        # cache_config["SKBUILD_SOABI"] = get_soabi(self.config.env, abi3=limited_api)
+        #
+        # # Allow CMakeLists to detect this is supposed to be a limited ABI build
+        # cache_config["SKBUILD_SABI_COMPONENT"] = (
+        #     "Development.SABIModule" if limited_api else ""
+        # )
+        #
+        # # Allow users to detect the version requested in settings
+        # py_api = self.settings.wheel.py_api
+        # cache_config["SKBUILD_SABI_VERSION"] = (
+        #     f"{py_api[2]}.{py_api[3:]}"
+        #     if limited_api and py_api.startswith("cp")
+        #     else ""
+        # )
 
         if cache_entries:
             cache_config.update(cache_entries)
